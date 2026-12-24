@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>EML Viewer</title>
+    <link rel="stylesheet" href="./styles.css" />
+    <script src="./app.js" defer></script>
+  </head>
+  <body>
+    <main>
+      <header>
+        <h1>EML Viewer</h1>
+        <p>
+          Open an .eml email file in your browser without Outlook or another
+          mail program. See the sender, the subject, the message, and save every
+          attachment. Nothing is uploaded.
+        </p>
+        <a
+          href="https://xnian.app/files/eml-viewer/?utm_source=github&utm_medium=referral&utm_campaign=eml_viewer"
+          >Try the live online demo</a
+        >
+      </header>
+      <section
+        class="tool"
+        data-eml
+        data-ui='{"label":"EML viewer","dropTitle":"Drop an email file here, or click to choose","dropNote":".eml files from Outlook, Gmail, Apple Mail, and Thunderbird. The message is read in this browser and never uploaded.","from":"From","to":"To","cc":"Cc","subject":"Subject","date":"Date","showRemote":"Show remote images","privacyNote":"Scripts, styles, and remote images are switched off, so nothing reports back to the sender.","bodyTitle":"Message body","attachmentsTitle":"Attachments","openAnother":"Open another email","note":"Attachments can be opened or saved from the list under the message.","enableJavaScript":"Enable JavaScript to read email files.","imageBlocked":"Image blocked","noBody":"This message has no text body.","remoteImages":{"one":"Show {n} remote image","other":"Show {n} remote images"},"reading":"Reading the message…","openFailed":"This file could not be read as an email message.","notEmail":"This file does not look like a saved email message. Choose an .eml file.","attachment":"Attachment","unknownType":"unknown type","save":"Save","dropAnother":"Drop another email here, or click to choose","attachmentsReady":{"one":"{n} attachment. Nothing in the message can run or fetch anything until you ask for remote images.","other":"{n} attachments. Nothing in the message can run or fetch anything until you ask for remote images."},"remoteShown":"Remote images now load from their servers. The sender may learn that the message was opened."}'
+        aria-label="EML viewer"
+      >
+        <div class="tool-body">
+          <label class="drop" tabindex="0" data-drop
+            ><input
+              type="file"
+              accept=".eml,.emlx,message/rfc822"
+              data-file
+              hidden
+            /><strong data-drop-title
+              >Drop an email file here, or click to choose</strong
+            ><span
+              >.eml files from Outlook, Gmail, Apple Mail, and Thunderbird. The
+              message is read in this browser and never uploaded.</span
+            ></label
+          >
+          <div data-view hidden>
+            <dl class="eml-head">
+              <div>
+                <dt>From</dt>
+                <dd data-k="from"></dd>
+              </div>
+              <div>
+                <dt>To</dt>
+                <dd data-k="to"></dd>
+              </div>
+              <div data-k="cc-row" hidden>
+                <dt>Cc</dt>
+                <dd data-k="cc"></dd>
+              </div>
+              <div>
+                <dt>Subject</dt>
+                <dd data-k="subject"></dd>
+              </div>
+              <div>
+                <dt>Date</dt>
+                <dd data-k="date"></dd>
+              </div>
+            </dl>
+            <div class="tool-row">
+              <button type="button" class="button secondary" data-remote>
+                Show remote images
+              </button>
+              <p>
+                Scripts, styles, and remote images are switched off, so nothing
+                reports back to the sender.
+              </p>
+            </div>
+            <iframe
+              class="eml-body"
+              data-frame
+              sandbox="allow-popups allow-popups-to-escape-sandbox"
+              title="Message body"
+            ></iframe>
+            <h2 data-attachments-title hidden>Attachments</h2>
+            <ul class="files" data-attachments></ul>
+            <div class="tool-row">
+              <button type="button" class="button secondary" data-another>
+                Open another email
+              </button>
+            </div>
+          </div>
+          <p class="status" data-status role="status">
+            Attachments can be opened or saved from the list under the message.
+          </p>
+          <noscript
+            ><p class="status">
+              Enable JavaScript to read email files.
+            </p></noscript
+          >
+        </div>
+      </section>
+      <footer>
+        <a
+          href="https://xnian.app/files/eml-viewer/?utm_source=github&utm_medium=referral&utm_campaign=eml_viewer"
+          >Made by XNian Studio</a
+        >
+      </footer>
+    </main>
+  </body>
+</html>
